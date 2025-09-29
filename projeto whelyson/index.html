@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Não Conformidades</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #2c3e50;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .header .data-geracao {
+            color: #95a5a6;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .upload-area {
+            background: #ecf0f1;
+            border: 3px dashed #3498db;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            background: #d5dbdb;
+            border-color: #2980b9;
+        }
+
+        .upload-area h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .upload-area p {
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        .btn {
+            background: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .resumo-geral {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .resumo-geral h2 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .insights {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .insight-item {
+            background: rgba(255,255,255,0.15);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 4px solid white;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .insight-item strong {
+            font-weight: 700;
+        }
+
+        .resumo-cidades {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid rgba(255,255,255,0.3);
+        }
+
+        .resumo-cidades h3 {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .cidade-resumo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .cidade-resumo-card {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s;
+        }
+
+        .cidade-resumo-card:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+        }
+
+        .cidade-resumo-card .nome {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .cidade-resumo-card .numero {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .cidade-resumo-card .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .destaque {
+            background: rgba(255,255,255,0.25);
+            border-color: #ffd700;
+        }
+
+        .graficos-section {
+            margin-bottom: 40px;
+        }
+
+        .graficos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .grafico-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .grafico-card h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.3em;
+        }
+
+        .grafico-container {
+            position: relative;
+            height: 350px;
+        }
+
+        .tabela-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .tabela-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        .tabela-completa {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+        }
+
+        .tabela-completa thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tabela-completa th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+
+        .tabela-completa td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tabela-completa tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .tabela-completa tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        .tabela-completa tbody tr:nth-child(even):hover {
+            background: #f0f0f0;
+        }
+
+        .badge-numero {
+            background: #3498db;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            display: inline-block;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .badge-sucesso {
+            background: #28a745;
+        }
+
+        .badge-aviso {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .badge-perigo {
+            background: #dc3545;
+        }
+
+        .progresso-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progresso-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #20c997);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+            transition: width 1s ease;
+        }
+
+        @media (max-width: 768px) {
+            .graficos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabela-completa {
+                font-size: 0.85em;
+            }
+            
+            .tabela-completa th,
+            .tabela-completa td {
+                padding: 10px 8px;
+            }
+        }
+
+        .cidade-section {
+            margin-bottom: 50px;
+        }
+
+        .cidade-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .cidade-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .cidade-header .info {
+            font-size: 0.95em;
+            opacity: 0.9;
+        }
+
+        .oficio-group {
+            margin-bottom: 35px;
+        }
+
+        .oficio-title {
+            background: #34495e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .nc-card {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-left: 5px solid #3498db;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .nc-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .nc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .nc-item {
+            background: #3498db;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .nc-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge {
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-concluido {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .status-andamento {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+
+        .status-pendente {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .farol {
+            font-size: 1.8em;
+        }
+
+        .nc-descricao {
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .nc-details {
+            display: grid;
+            gap: 12px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 15px;
+            padding: 8px 0;
+        }
+
+        .detail-label {
+            font-weight: 700;
+            color: #34495e;
+            font-size: 0.95em;
+        }
+
+        .detail-value {
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #dc3545;
+        }
+
+        @media print {
+            .nc-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Relatório de Não Conformidades</h1>
+            <p class="subtitle">Sistema de Gestão de Vistorias Técnicas</p>
+            <p class="data-geracao" id="dataGeracao"></p>
+        </div>
+
+        <div class="upload-area no-print" id="uploadArea">
+            <h3>📂 Carregar Arquivo Excel</h3>
+            <p>Clique aqui ou arraste seu arquivo <strong>PROJETO WHELLYSON.xlsx</strong></p>
+            <button class="btn" onclick="document.getElementById('fileInput').click()">
+                Selecionar Arquivo
+            </button>
+            <input type="file" id="fileInput" accept=".xlsx,.xls" />
+        </div>
+
+        <div id="stats" class="stats" style="display: none;"></div>
+        <div id="resumoGeral" style="display: none;"></div>
+        <div id="graficos" class="graficos-section" style="display: none;"></div>
+        <div id="tabela" class="tabela-section" style="display: none;"></div>
+        <div id="content"></div>
+    </div>
+
+    <script>
+        // Configurar data de geração
+        document.getElementById('dataGeracao').textContent = 
+            `Gerado em: ${new Date().toLocaleDateString('pt-BR', { 
+                day: '2-digit', 
+                month: 'long', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            })}`;
+
+        // Função para formatar data do Excel
+        function formatarData(serialDate) {
+            if (!serialDate || serialDate === 'Não definido') return 'Não definido';
+            
+            // Se já é uma data válida
+            if (serialDate instanceof Date) {
+                return serialDate.toLocaleDateString('pt-BR');
+            }
+            
+            // Se é um número serial do Excel
+            if (typeof serialDate === 'number') {
+                const date = new Date((serialDate - 25569) * 86400 * 1000);
+                return date.toLocaleDateString('pt-BR');
+            }
+            
+            return 'Não definido';
+        }
+
+        // Função para determinar classe do status
+        function getStatusClass(status) {
+            if (!status) return 'status-pendente';
+            const s = status.toString().toUpperCase();
+            if (s.includes('CONCLUÍDO') || s.includes('CONCLUIDO')) return 'status-concluido';
+            if (s.includes('ANDAMENTO')) return 'status-andamento';
+            return 'status-pendente';
+        }
+
+        // Função para processar o arquivo Excel
+        function processarExcel(arquivo) {
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array', cellDates: true });
+                    const sheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[sheetName];
+                    const jsonData = XLSX.utils.sheet_to_json(worksheet);
+                    
+                    if (jsonData.length === 0) {
+                        throw new Error('O arquivo Excel está vazio!');
+                    }
+                    
+                    renderizarRelatorio(jsonData);
+                    document.getElementById('uploadArea').style.display = 'none';
+                } catch (error) {
+                    document.getElementById('content').innerHTML = `
+                        <div class="error">
+                            <strong>❌ Erro ao processar arquivo:</strong><br>
+                            ${error.message}
+                        </div>
+                    `;
+                }
+            };
+            
+            reader.onerror = function() {
+                document.getElementById('content').innerHTML = `
+                    <div class="error">
+                        <strong>❌ Erro ao ler o arquivo!</strong>
+                    </div>
+                `;
+            };
+            
+            reader.readAsArrayBuffer(arquivo);
+        }
+
+        // Função para renderizar o relatório
+        function renderizarRelatorio(dados) {
+            // Renderizar estatísticas
+            const total = dados.length;
+            const concluidos = dados.filter(d => d.Status && d.Status.toString().toUpperCase().includes('CONCLUÍDO')).length;
+            const andamento = dados.filter(d => d.Status && d.Status.toString().toUpperCase().includes('ANDAMENTO')).length;
+            const pendentes = total - concluidos - andamento;
+
+            document.getElementById('stats').style.display = 'grid';
+            document.getElementById('stats').innerHTML = `
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #3498db;">${total}</div>
+                    <div class="stat-label">Total de NC</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #28a745;">${concluidos}</div>
+                    <div class="stat-label">Concluídas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #ffc107;">${andamento}</div>
+                    <div class="stat-label">Em Andamento</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" style="color: #dc3545;">${pendentes}</div>
+                    <div class="stat-label">Pendentes</div>
+                </div>
+            `;
+
+            // Agrupar por cidade e depois por ofício
+            const porCidade = {};
+            const estatisticasCidades = {};
+            
+            dados.forEach(item => {
+                const cidade = item.CIDADE || 'Sem Cidade';
+                const oficio = item.OFÍCIO || 'Sem Ofício';
+                
+                if (!porCidade[cidade]) {
+                    porCidade[cidade] = {};
+                    estatisticasCidades[cidade] = {
+                        total: 0,
+                        concluidas: 0,
+                        emAndamento: 0,
+                        pendentes: 0
+                    };
+                }
+                
+                if (!porCidade[cidade][oficio]) {
+                    porCidade[cidade][oficio] = [];
+                }
+                
+                porCidade[cidade][oficio].push(item);
+                
+                // Contar estatísticas por cidade
+                estatisticasCidades[cidade].total++;
+                const status = (item.Status || '').toString().toUpperCase();
+                if (status.includes('CONCLUÍDO') || status.includes('CONCLUIDO')) {
+                    estatisticasCidades[cidade].concluidas++;
+                } else if (status.includes('ANDAMENTO')) {
+                    estatisticasCidades[cidade].emAndamento++;
+                } else {
+                    estatisticasCidades[cidade].pendentes++;
+                }
+            });
+
+            // Gerar insights
+            const cidadesOrdenadas = Object.entries(estatisticasCidades)
+                .sort((a, b) => b[1].total - a[1].total);
+            
+            const cidadeComMais = cidadesOrdenadas[0];
+            const cidadeComMenos = cidadesOrdenadas[cidadesOrdenadas.length - 1];
+            const totalCidades = cidadesOrdenadas.length;
+            const mediaPorCidade = (total / totalCidades).toFixed(1);
+
+            // Renderizar resumo geral
+            document.getElementById('resumoGeral').style.display = 'block';
+            document.getElementById('resumoGeral').innerHTML = `
+                <div class="resumo-geral">
+                    <h2>📊 Resumo Executivo</h2>
+                    
+                    <div class="insights">
+                        <div class="insight-item">
+                            🏆 <strong>Unidade com mais não conformidades:</strong> ${cidadeComMais[0]} com ${cidadeComMais[1].total} NC(s)
+                        </div>
+                        <div class="insight-item">
+                            ✨ <strong>Unidade com menos não conformidades:</strong> ${cidadeComMenos[0]} com ${cidadeComMenos[1].total} NC(s)
+                        </div>
+                        <div class="insight-item">
+                            📈 <strong>Média por unidade:</strong> ${mediaPorCidade} não conformidades
+                        </div>
+                        <div class="insight-item">
+                            🎯 <strong>Taxa de conclusão geral:</strong> ${((concluidos / total) * 100).toFixed(1)}% das não conformidades foram concluídas
+                        </div>
+                    </div>
+
+                    <div class="resumo-cidades">
+                        <h3>📍 Resumo por Cidade</h3>
+                        <div class="cidade-resumo-grid">
+                            ${cidadesOrdenadas.map(([cidade, stats], index) => `
+                                <div class="cidade-resumo-card ${index === 0 ? 'destaque' : ''}">
+                                    <div class="nome">${cidade}</div>
+                                    <div class="numero">${stats.total}</div>
+                                    <div class="label">não conformidade(s)</div>
+                                    <div style="margin-top: 10px; font-size: 0.9em; opacity: 0.95;">
+                                        ✅ ${stats.concluidas} concluída(s)<br>
+                                        🔄 ${stats.emAndamento} em andamento<br>
+                                        ⏳ ${stats.pendentes} pendente(s)
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Renderizar gráficos
+            document.getElementById('graficos').style.display = 'block';
+            document.getElementById('graficos').innerHTML = `
+                <div class="graficos-grid">
+                    <div class="grafico-card">
+                        <h3>📊 Status das Não Conformidades</h3>
+                        <div class="grafico-container">
+                            <canvas id="graficoStatus"></canvas>
+                        </div>
+                    </div>
+                    <div class="grafico-card">
+                        <h3>🏙️ Distribuição por Cidade</h3>
+                        <div class="grafico-container">
+                            <canvas id="graficoCidades"></canvas>
+                        </div>
+                    </div>
+                    <div class="grafico-card">
+                        <h3>📈 Status por Cidade</h3>
+                        <div class="grafico-container">
+                            <canvas id="graficoStatusCidade"></canvas>
+                        </div>
+                    </div>
+                    <div class="grafico-card">
+                        <h3>📄 Distribuição por Ofício</h3>
+                        <div class="grafico-container">
+                            <canvas id="graficoOficios"></canvas>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Criar gráfico de status geral (Pizza)
+            new Chart(document.getElementById('graficoStatus'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Concluídas', 'Em Andamento', 'Pendentes'],
+                    datasets: [{
+                        data: [concluidos, andamento, pendentes],
+                        backgroundColor: ['#28a745', '#ffc107', '#dc3545'],
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: { size: 13 }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((value / total) * 100).toFixed(1);
+                                    return `${label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Criar gráfico de cidades (Barras horizontais)
+            const cidadesNomes = cidadesOrdenadas.map(c => c[0]);
+            const cidadesValores = cidadesOrdenadas.map(c => c[1].total);
+
+            new Chart(document.getElementById('graficoCidades'), {
+                type: 'bar',
+                data: {
+                    labels: cidadesNomes,
+                    datasets: [{
+                        label: 'Não Conformidades',
+                        data: cidadesValores,
+                        backgroundColor: 'rgba(102, 126, 234, 0.8)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Total: ${context.parsed.x} NC(s)`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                }
+            });
+
+            // Criar gráfico de status por cidade (Barras empilhadas)
+            new Chart(document.getElementById('graficoStatusCidade'), {
+                type: 'bar',
+                data: {
+                    labels: cidadesNomes,
+                    datasets: [
+                        {
+                            label: 'Concluídas',
+                            data: cidadesOrdenadas.map(c => c[1].concluidas),
+                            backgroundColor: '#28a745'
+                        },
+                        {
+                            label: 'Em Andamento',
+                            data: cidadesOrdenadas.map(c => c[1].emAndamento),
+                            backgroundColor: '#ffc107'
+                        },
+                        {
+                            label: 'Pendentes',
+                            data: cidadesOrdenadas.map(c => c[1].pendentes),
+                            backgroundColor: '#dc3545'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                font: { size: 12 }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true },
+                        y: { 
+                            stacked: true,
+                            beginAtZero: true,
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                }
+            });
+
+            // Criar gráfico de ofícios
+            const oficiosContagem = {};
+            dados.forEach(item => {
+                const oficio = item.OFÍCIO || 'Sem Ofício';
+                oficiosContagem[oficio] = (oficiosContagem[oficio] || 0) + 1;
+            });
+
+            const oficiosOrdenados = Object.entries(oficiosContagem)
+                .sort((a, b) => b[1] - a[1]);
+
+            new Chart(document.getElementById('graficoOficios'), {
+                type: 'bar',
+                data: {
+                    labels: oficiosOrdenados.map(o => o[0].length > 30 ? o[0].substring(0, 30) + '...' : o[0]),
+                    datasets: [{
+                        label: 'Não Conformidades',
+                        data: oficiosOrdenados.map(o => o[1]),
+                        backgroundColor: 'rgba(118, 75, 162, 0.8)',
+                        borderColor: 'rgba(118, 75, 162, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                }
+            });
+
+            // Renderizar tabela resumo
+            document.getElementById('tabela').style.display = 'block';
+            document.getElementById('tabela').innerHTML = `
+                <h3>📋 Tabela Resumo Completa - Todas as Cidades</h3>
+                <table class="tabela-completa">
+                    <thead>
+                        <tr>
+                            <th>Cidade</th>
+                            <th style="text-align: center;">Total NC</th>
+                            <th style="text-align: center;">Concluídas</th>
+                            <th style="text-align: center;">Em Andamento</th>
+                            <th style="text-align: center;">Pendentes</th>
+                            <th>Progresso</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${cidadesOrdenadas.map(([cidade, stats]) => {
+                            const percentualConcluido = stats.total > 0 ? ((stats.concluidas / stats.total) * 100).toFixed(0) : 0;
+                            return `
+                                <tr>
+                                    <td><strong>${cidade}</strong></td>
+                                    <td style="text-align: center;">
+                                        <span class="badge-numero">${stats.total}</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span class="badge-numero badge-sucesso">${stats.concluidas}</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span class="badge-numero badge-aviso">${stats.emAndamento}</span>
+                                    </td>
+                                    <td style="text-align: center;">
+                                        <span class="badge-numero badge-perigo">${stats.pendentes}</span>
+                                    </td>
+                                    <td>
+                                        <div class="progresso-bar">
+                                            <div class="progresso-fill" style="width: ${percentualConcluido}%">
+                                                ${percentualConcluido}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+
+            // Renderizar por cidade
+            let html = '';
+            
+            Object.keys(porCidade).sort().forEach((cidade, cidadeIndex) => {
+                const oficios = porCidade[cidade];
+                const totalCidade = Object.values(oficios).flat().length;
+                
+                html += `
+                    <div class="cidade-section ${cidadeIndex > 0 ? 'page-break' : ''}">
+                        <div class="cidade-header">
+                            <h2>🏙️ ${cidade}</h2>
+                            <p class="info">${totalCidade} não conformidade(s) encontrada(s)</p>
+                        </div>
+                `;
+                
+                Object.keys(oficios).sort().forEach(oficio => {
+                    const ncs = oficios[oficio];
+                    
+                    html += `
+                        <div class="oficio-group">
+                            <div class="oficio-title">
+                                📄 ${oficio} - ${ncs.length} item(ns)
+                            </div>
+                    `;
+                    
+                    ncs.forEach(nc => {
+                        html += `
+                            <div class="nc-card">
+                                <div class="nc-header">
+                                    <div class="nc-item">Item ${nc.Item || '-'}</div>
+                                    <div class="nc-status">
+                                        <span class="farol">${nc.Farol || '●'}</span>
+                                        <span class="status-badge ${getStatusClass(nc.Status)}">
+                                            ${nc.Status || 'Pendente'}
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="nc-descricao">
+                                    <strong>Não Conformidade:</strong><br>
+                                    ${nc['Não Conformidades'] || 'Não especificado'}
+                                </div>
+                                
+                                <div class="nc-details">
+                                    <div class="detail-row">
+                                        <span class="detail-label">📍 Onde:</span>
+                                        <span class="detail-value">${nc['Onde?'] || 'Não especificado'}</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">✅ O que fazer:</span>
+                                        <span class="detail-value">${nc['O que fazer?'] || 'Não especificado'}</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">👤 Responsável:</span>
+                                        <span class="detail-value">${nc['Quem?'] || 'Não definido'}</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">📅 Prazo:</span>
+                                        <span class="detail-value">${formatarData(nc['Até quando?'])}</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">🔧 Como:</span>
+                                        <span class="detail-value">${nc['Como?'] || 'Não especificado'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    html += `</div>`; // fecha oficio-group
+                });
+                
+                html += `</div>`; // fecha cidade-section
+            });
+
+            document.getElementById('content').innerHTML = html;
+        }
+
+        // Event listeners
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const arquivo = e.target.files[0];
+            if (arquivo) {
+                document.getElementById('content').innerHTML = '<div class="loading">⏳ Processando arquivo...</div>';
+                processarExcel(arquivo);
+            }
+        });
+
+        // Drag and drop
+        const uploadArea = document.getElementById('uploadArea');
+        
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.style.background = '#d5dbdb';
+        });
+        
+        uploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.style.background = '#ecf0f1';
+        });
+        
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            this.style.background = '#ecf0f1';
+            
+            const arquivo = e.dataTransfer.files[0];
+            if (arquivo && (arquivo.name.endsWith('.xlsx') || arquivo.name.endsWith('.xls'))) {
+                document.getElementById('content').innerHTML = '<div class="loading">⏳ Processando arquivo...</div>';
+                processarExcel(arquivo);
+            }
+        });
+
+        uploadArea.addEventListener('click', function() {
+            document.getElementById('fileInput').click();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+{
+  "config": "{\"version\":\"5.55\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU06\",\"version\":\"5.56\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true,\"useEnhancedTooltips\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU06",
+            "path": "BaseThemes/CY24SU06.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Page 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "fa5316e38e478b6e6562",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"20e4a506de75639a3645\",\"layouts\":[{\"id\":0,\"position\":{\"x\":106.00303951367782,\"y\":82.06686930091186,\"z\":4,\"width\":314.58966565349544,\"height\":91.18541033434651,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Sheet1. Ask Price \",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Sheet1\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\" Ask Price \"},\"Name\":\"Sheet1. Ask Price \",\"NativeReferenceName\":\" Ask Price \"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Between'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 91.19,
+          "width": 314.59,
+          "x": 106.00,
+          "y": 82.07,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"5d5ac95da54c27a81b32\",\"layouts\":[{\"id\":0,\"position\":{\"x\":540.2735562310031,\"y\":14.817629179331307,\"z\":2,\"width\":359.0425531914894,\"height\":88.90577507598785,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Sheet1.Status\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Sheet1\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Status\"},\"Name\":\"Sheet1.Status\",\"NativeReferenceName\":\"Status\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{}}]}}}",
+          "filters": "[]",
+          "height": 88.91,
+          "width": 359.04,
+          "x": 540.27,
+          "y": 14.82,
+          "z": 2.00
+        },
+        {
+          "config": "{\"name\":\"906b086afb99f1597d4b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":77.50759878419453,\"y\":197.18844984802433,\"z\":0,\"width\":1381.4589665653496,\"height\":491.26139817629183,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Sum(Sheet1.MLSNumber)\"},{\"queryRef\":\"Sheet1.Photo\"},{\"queryRef\":\"Sheet1.Address\"},{\"queryRef\":\"Sheet1.AppLtSz\"},{\"queryRef\":\"Sum(Sheet1.AppSQFT)\"},{\"queryRef\":\"Sum(Sheet1.DOM)\"},{\"queryRef\":\"Sum(Sheet1.YrBlt)\"},{\"queryRef\":\"Sum(Sheet1.Baths)\"},{\"queryRef\":\"Sum(Sheet1.Beds)\"},{\"queryRef\":\"Sheet1.Lst Date\"},{\"queryRef\":\"Sheet1.Close Date\"},{\"queryRef\":\"Sum(Sheet1.Garage)\"},{\"queryRef\":\"Sum(Sheet1. Ask Price )\"},{\"queryRef\":\"Sum(Sheet1. Sold Price )\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Sheet1\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\" Ask Price \"},\"Name\":\"Sum(Sheet1. Ask Price )\",\"NativeReferenceName\":\" Ask Price \"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\" Sold Price \"},\"Name\":\"Sum(Sheet1. Sold Price )\",\"NativeReferenceName\":\" Sold Price \"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Address\"},\"Name\":\"Sheet1.Address\",\"NativeReferenceName\":\"Address\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"DOM\"},\"Name\":\"Sum(Sheet1.DOM)\",\"NativeReferenceName\":\"DOM\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Garage\"},\"Name\":\"Sum(Sheet1.Garage)\",\"NativeReferenceName\":\"Garage\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Lst Date\"},\"Name\":\"Sheet1.Lst Date\",\"NativeReferenceName\":\"Lst Date\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Close Date\"},\"Name\":\"Sheet1.Close Date\",\"NativeReferenceName\":\"Close Date\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"MLSNumber\"},\"Name\":\"Sum(Sheet1.MLSNumber)\",\"NativeReferenceName\":\"MLSNumber\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"AppLtSz\"},\"Name\":\"Sheet1.AppLtSz\",\"NativeReferenceName\":\"AppLtSz\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"AppSQFT\"},\"Name\":\"Sum(Sheet1.AppSQFT)\",\"NativeReferenceName\":\"AppSQFT\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Beds\"},\"Name\":\"Sum(Sheet1.Beds)\",\"NativeReferenceName\":\"Beds\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Baths\"},\"Name\":\"Sum(Sheet1.Baths)\",\"NativeReferenceName\":\"Baths\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"YrBlt\"},\"Name\":\"Sum(Sheet1.YrBlt)\",\"NativeReferenceName\":\"YrBlt\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Photo\"},\"Name\":\"Sheet1.Photo\",\"NativeReferenceName\":\"Photo\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Address\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"127.4411485557651D\"}}}},\"selector\":{\"metadata\":\"Sheet1.Photo\"}}]}}}",
+          "filters": "[]",
+          "height": 491.26,
+          "width": 1381.46,
+          "x": 77.51,
+          "y": 197.19,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"a4d590fe77f690072d0e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":106.00303951367782,\"y\":14.817629179331307,\"z\":1,\"width\":381.838905775076,\"height\":88.90577507598785,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Sheet1.Area\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Sheet1\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"Area\"},\"Name\":\"Sheet1.Area\",\"NativeReferenceName\":\"Area\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{\"orientation\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 88.91,
+          "width": 381.84,
+          "x": 106.00,
+          "y": 14.82,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"d1f0ab454250451bbb74\",\"layouts\":[{\"id\":0,\"position\":{\"x\":930.0911854103343,\"y\":14.817629179331307,\"z\":3,\"width\":359.0425531914894,\"height\":88.90577507598785,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Sheet1.YrBlt\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Sheet1\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"YrBlt\"},\"Name\":\"Sheet1.YrBlt\",\"NativeReferenceName\":\"YrBlt\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Dropdown'\"}}}}}],\"general\":[{\"properties\":{\"filter\":{\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"s\",\"Entity\":\"Sheet1\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"YrBlt\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"2024L\"}}],[{\"Literal\":{\"Value\":\"2025L\"}}]]}}}]}}}}]}}}",
+          "filters": "[]",
+          "height": 88.91,
+          "width": 359.04,
+          "x": 930.09,
+          "y": 14.82,
+          "z": 3.00
+        }
+      ],
+      "width": 1500.00
+    }
+  ]
+}

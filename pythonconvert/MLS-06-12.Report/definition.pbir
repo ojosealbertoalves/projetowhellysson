@@ -1,0 +1,9 @@
+{
+  "version": "4.0",
+  "datasetReference": {
+    "byPath": {
+      "path": "../MLS-06-12.SemanticModel"
+    },
+    "byConnection": null
+  }
+}

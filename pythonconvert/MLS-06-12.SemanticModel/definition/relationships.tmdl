@@ -1,0 +1,15 @@
+relationship 84fa8a2d-f60e-4fbc-9fb1-6f1107f77453
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sheet1.'Lst Date'
+	toColumn: LocalDateTable_67d5c104-194d-437b-a7e7-28cf7f1f7ef8.Date
+
+relationship 927b91a9-a441-42d3-8c8e-1fdf1f59f062
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sheet1.'Close Date'
+	toColumn: LocalDateTable_e598be1f-22f6-47fa-b21c-87c64c376484.Date
+
+relationship b39d9c5b-c151-4027-8ffe-7d56b2367d69
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Sheet1.'Unnamed: 17'
+	toColumn: LocalDateTable_cc6c59ff-7086-4b29-a927-3b3ef39ccae3.Date
+

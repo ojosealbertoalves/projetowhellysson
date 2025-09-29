@@ -1,0 +1,199 @@
+table Sheet1
+	lineageTag: 5d63d894-619a-45f1-bd3f-87660340ceb3
+
+	column MLSNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e0953a9-7ac6-4688-8fce-7088b78863a9
+		summarizeBy: sum
+		sourceColumn: MLSNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Photo
+		dataType: string
+		lineageTag: b2f98469-737e-43fd-8398-6ec5769ed160
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Photo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 0d4da2fd-f3df-46b4-9184-4217183b885a
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 1fc44df6-bb57-439f-8dd9-1f7f7be25d05
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column YrBlt
+		dataType: int64
+		formatString: 0
+		lineageTag: 02e86550-389f-42a1-8bcb-8b1292694815
+		summarizeBy: sum
+		sourceColumn: YrBlt
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lst Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: bd2f99e7-53c5-488d-b39d-6cf431c8bb40
+		summarizeBy: none
+		sourceColumn: Lst Date
+
+		variation Variation
+			isDefault
+			relationship: 84fa8a2d-f60e-4fbc-9fb1-6f1107f77453
+			defaultHierarchy: LocalDateTable_67d5c104-194d-437b-a7e7-28cf7f1f7ef8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column 'Close Date'
+		dataType: dateTime
+		formatString: dd/mm/yy
+		lineageTag: 4dccccb8-faf8-447c-a2e4-4f3b2f37269b
+		summarizeBy: none
+		sourceColumn: Close Date
+
+		variation Variation
+			isDefault
+			relationship: 927b91a9-a441-42d3-8c8e-1fdf1f59f062
+			defaultHierarchy: LocalDateTable_e598be1f-22f6-47fa-b21c-87c64c376484.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Status
+		dataType: string
+		lineageTag: bb96d360-bad3-4a0d-aba1-1d2a728cf43b
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 1fb1e5f9-84c4-4312-9850-8d5fb2f88857
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baths
+		dataType: int64
+		formatString: 0
+		lineageTag: 621572a4-dbb2-4403-8f5e-df3151846b00
+		summarizeBy: sum
+		sourceColumn: Baths
+
+		annotation SummarizationSetBy = Automatic
+
+	column Beds
+		dataType: int64
+		formatString: 0
+		lineageTag: 02d20009-31cc-40ac-be79-ee0472ca998b
+		summarizeBy: sum
+		sourceColumn: Beds
+
+		annotation SummarizationSetBy = Automatic
+
+	column Garage
+		dataType: int64
+		formatString: 0
+		lineageTag: c73831bf-c582-4f0e-9c85-a085867ed11e
+		summarizeBy: sum
+		sourceColumn: Garage
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOM
+		dataType: int64
+		formatString: 0
+		lineageTag: a2f53f55-2ebb-41ea-9e3d-8efb3a02267e
+		summarizeBy: sum
+		sourceColumn: DOM
+
+		annotation SummarizationSetBy = Automatic
+
+	column AppLtSz
+		dataType: string
+		lineageTag: 6ec7a30b-71b2-41f1-8010-36cdd4130117
+		summarizeBy: none
+		sourceColumn: AppLtSz
+
+		annotation SummarizationSetBy = Automatic
+
+	column AppSQFT
+		dataType: double
+		lineageTag: b1c74955-3bb9-4005-9e36-7de0ccec76b7
+		summarizeBy: sum
+		sourceColumn: AppSQFT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ' Ask Price '
+		dataType: int64
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 29714657-c614-4135-8f53-8cff5c5e7931
+		summarizeBy: sum
+		sourceColumn: " Ask Price "
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Sold Price '
+		dataType: int64
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: fe743d25-bb88-4e6c-aea6-bada53cc56d3
+		summarizeBy: sum
+		sourceColumn: " Sold Price "
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Unnamed: 17'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5dd4b23c-0b51-4463-ac9a-cbf942c8ef86
+		summarizeBy: none
+		sourceColumn: Unnamed: 17
+
+		variation Variation
+			isDefault
+			relationship: b39d9c5b-c151-4027-8ffe-7d56b2367d69
+			defaultHierarchy: LocalDateTable_cc6c59ff-7086-4b29-a927-3b3ef39ccae3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sheet1 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\José Alberto\Desktop\Nova pasta\pythonconvert\MLS-06-12_formatado.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"MLSNumber", Int64.Type}, {"Photo", type text}, {"Area", type text}, {"Address", type text}, {"YrBlt", Int64.Type}, {"Lst Date", type date}, {"Close Date", type date}, {"Status", type text}, {"City", type text}, {"Baths", Int64.Type}, {"Beds", Int64.Type}, {"Garage", Int64.Type}, {"DOM", Int64.Type}, {"AppLtSz", type text}, {"AppSQFT", type number}, {" Ask Price ", Int64.Type}, {" Sold Price ", Int64.Type}, {"Unnamed: 17", type datetime}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
